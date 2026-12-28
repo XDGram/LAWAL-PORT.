@@ -1,6 +1,5 @@
 import { createRoot } from 'react-dom/client';
 import '@fontsource-variable/inter-tight';
-import '@fontsource-variable/source-serif-4/opsz.css';
 import './styles.css';
 import App from './App';
 
