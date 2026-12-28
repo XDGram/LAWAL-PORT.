@@ -88,8 +88,6 @@ function drawField(t) {
       fg.beginPath(); fg.arc(x, y, 1 + scale * 1.8, 0, 7); fg.fill();
     }
   }
-  // gentle depth: the portrait rises and turns as you scroll
-  $('#portrait').style.transform = still ? 'none' : `perspective(900px) translateY(${(1 - clamp(p * 2.5)) * 50}px) rotateY(${(p - .5) * 12}deg) scale(${.95 + p * .07})`;
   const word = words[Math.min(3, Math.floor(p * 4))];
   if ($('#word').textContent !== word) $('#word').textContent = word;
 }

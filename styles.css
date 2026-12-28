@@ -35,9 +35,9 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
 .flow{height:300vh}
 .flow .pin{background:linear-gradient(160deg,#f7f6ff,#eef8fb 45%,#fff6f1)}
 .word{position:absolute;top:13%;width:100%;text-align:center;font-size:clamp(16px,2.4vw,30px);letter-spacing:.55em;text-indent:.55em;transition:opacity .25s}
-.portrait{position:absolute;left:50%;bottom:0;translate:-50% 0;height:min(78vh,700px);aspect-ratio:1050/1415;transform-style:preserve-3d;will-change:transform}
-.portrait::before{content:"";position:absolute;inset:16% 4% 5%;border-radius:999px 999px 28px 28px;background:linear-gradient(#dcd9ff,#d3f0f6 60%,#ffe6dd);box-shadow:0 40px 80px -30px #5b62a066}
-.portrait img{position:relative;display:block;width:100%;height:100%;clip-path:inset(0 4% 5% 4% round 0 0 28px 28px);filter:drop-shadow(0 18px 24px #2b2f5a40)}
+.portrait{position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(30vw,300px);min-width:200px;aspect-ratio:4/5;border-radius:999px 999px 24px 24px;overflow:hidden;background:linear-gradient(#e9e7ff,#d9f0f5);display:grid;place-items:center;box-shadow:0 40px 80px -30px #5b62a055}
+.portrait span{font-size:64px;letter-spacing:-.08em;color:#fff}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
 .about{position:absolute;right:28px;bottom:32px;width:min(340px,calc(100% - 56px));font-size:15px;line-height:1.5;background:#ffffffb3;backdrop-filter:blur(12px);padding:18px;border-radius:18px}
 
 .stats{padding:14vh 28px}
@@ -90,7 +90,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
   .contact{min-width:0}
   .hero-foot{flex-direction:column;align-items:flex-start;inset:auto 18px 22px}
   .about{left:14px;right:14px;bottom:14px;width:auto;font-size:13px}
-  .portrait{height:auto;width:min(84vw,44svh);bottom:auto;top:17%}
+  .portrait{top:44%}
   .stat{grid-template-columns:1fr 110px}
   .bar{height:52px;padding:5px}.bar i{width:42px;height:42px}
   .bar.b.on i,.bar.a.on i,.bar.c.on i{transform:translateX(56px)}
