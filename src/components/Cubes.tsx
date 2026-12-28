@@ -53,7 +53,7 @@ function Ring({ still }: { still: boolean }) {
   useFrame((_, dt) => {
     const d = Math.min(dt, 0.05), rect = gl.domElement.getBoundingClientRect();
     if (!still) { state.t += d; state.enter = Math.min(1, state.enter + d / 2.4); }
-    const px = (pointer.x - rect.left - rect.width / 2) * unit, py = -(pointer.y - rect.top - rect.height / 2) * unit;
+    const seen = viewport.height / rect.height, px = (pointer.x - rect.left - rect.width / 2) * seen, py = -(pointer.y - rect.top - rect.height / 2) * seen;
     const rx = small ? 1.85 : 3.5, rz = 2.1, k = small ? 0.62 : 1;
     group.current.children.forEach((m, n) => {
       const c = cubes[n], b = body[n], e = 1 - Math.pow(1 - THREE.MathUtils.clamp(state.enter * 1.7 - n * 0.054, 0, 1), 3);
@@ -100,7 +100,7 @@ export default function Cubes({ still }: { still: boolean }) {
   }, []);
   return (
     <div ref={ref} className="cubes" aria-hidden="true">
-      <Canvas shadows="percentage" dpr={[1, 2]} frameloop={on ? 'always' : 'never'} camera={{ position: [0, 0, 20.1], fov: 16 }} style={{ touchAction: 'pan-y' }}>
+      <Canvas resize={{ offsetSize: true }} shadows="percentage" dpr={[1, 2]} frameloop={on ? 'always' : 'never'} camera={{ position: [0, 0, 20.1], fov: 16 }} style={{ touchAction: 'pan-y' }}>
         <directionalLight position={[-1.5, 3, 9]} intensity={1.7} castShadow shadow-mapSize={[1024, 1024]} shadow-camera-left={-5} shadow-camera-right={5} shadow-camera-top={5} shadow-camera-bottom={-5} shadow-radius={6} />
         <PhotoMask />
         <Ring still={still} />

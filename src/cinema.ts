@@ -20,7 +20,7 @@ export function cinema() {
     });
     ScrollTrigger.create({ trigger: '.contact', start: 'top bottom', end: 'bottom bottom', scrub: 0.6, animation: gsap.from('.contact', { scale: 0.9, ease: 'power1.out' }) });
 
-    gsap.to('.lens.bottom', { opacity: 0, ease: 'none', scrollTrigger: { trigger: '.contact', start: 'top 60%', end: 'top 30%', scrub: true } });
+    gsap.to('.lens.bottom', { opacity: 0, ease: 'none', scrollTrigger: { trigger: '.contact', start: 'top 80%', end: 'top 50%', scrub: true } });
 
     // Project cards: each one sinks out of focus as the next slides over it.
     const cards = gsap.utils.toArray<HTMLElement>('.card');
