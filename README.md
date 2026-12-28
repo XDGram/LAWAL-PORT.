@@ -1,5 +1,13 @@
-# Goodness Lawal — portfolio
+# Goodness Lawal: portfolio
 
-Static site, no build step. Open `index.html`, or serve the folder with any static host.
+React, TypeScript, Three.js (React Three Fiber), GSAP and Lenis, built with Vite.
 
-Photo: add it as `assets/goodness.png` (portrait, 4:5). Until then a "GL" monogram shows.
+```bash
+npm install
+npm run dev
+```
+
+`npm run build` writes a static site to `dist/`.
+
+- Text, projects and links: `src/content.ts`
+- Photo: put a transparent cut-out in `public/` and set `portrait` in `src/content.ts`
