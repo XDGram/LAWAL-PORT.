@@ -28,7 +28,7 @@ function PhotoMask() {
   tall.value = size.height * gl.getPixelRatio();
   return (
     <group scale={[w, viewport.height, 1]}>
-      <mesh geometry={geometry} renderOrder={-2}><meshBasicMaterial map={map} alphaTest={0.5} colorWrite={false} /></mesh>
+      <mesh geometry={geometry} renderOrder={-2}><meshBasicMaterial map={map} alphaTest={0.85} colorWrite={false} /></mesh>
       <mesh geometry={geometry} renderOrder={-1} receiveShadow><shadowMaterial opacity={0.5} depthFunc={THREE.EqualDepth} depthWrite={false} onBeforeCompile={(s) => {
         s.uniforms.tall = tall;
         s.fragmentShader = `uniform float tall;\n${s.fragmentShader}`.replace('#include <fog_fragment>', 'gl_FragColor.a *= clamp((gl_FragCoord.y / tall - 0.02) / 0.36, 0.0, 1.0);\n#include <fog_fragment>');
