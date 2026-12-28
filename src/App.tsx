@@ -14,17 +14,17 @@ const links = [['Work', '#work'], ['Experience', '#experience'], ['Skills', '#sk
 const out = { target: '_blank', rel: 'noreferrer' };
 
 function Nav() {
-  const [open, setOpen] = useState(false), [day, setDay] = useState(false);
+  const [open, setOpen] = useState(false), [day, setDay] = useState(false), [moved, setMoved] = useState(false);
   useEffect(() => {
     // White text over the night sky, dark text over the white page.
-    const read = () => { const end = document.querySelector('#contact')!.getBoundingClientRect(); setDay(scrollY > innerHeight * 0.8 && end.top + end.height * 0.24 > 40); };
+    const read = () => { setMoved(scrollY > 40); const end = document.querySelector('#contact')!.getBoundingClientRect(); setDay(scrollY > innerHeight * 0.8 && end.top + end.height * 0.24 > 40); };
     read();
     addEventListener('scroll', read, { passive: true });
     return () => removeEventListener('scroll', read);
   }, []);
   const close = () => setOpen(false);
   return (
-    <header className={`nav ${day ? 'day' : ''} ${open ? 'open' : ''}`}>
+    <header className={`nav ${moved ? 'moved' : ''} ${day ? 'day' : ''} ${open ? 'open' : ''}`}>
       <a className="logo" href="#top" onClick={close}><svg viewBox="0 0 30 20" aria-hidden="true">{[[3, 17], [9, 17], [9, 11], [15, 5], [15, 11], [21, 11], [21, 17], [27, 17]].map(([x, y]) => <circle key={`${x}${y}`} cx={x} cy={y} r="2.3" />)}</svg>Goodness Lawal</a>
       <nav id="menu">{links.map(([t, h]) => <a key={h} href={h} onClick={close}>{t}</a>)}</nav>
       <a className="cta" href={`tel:${contact.phone.replace(/\s/g, '')}`}>Call me</a>

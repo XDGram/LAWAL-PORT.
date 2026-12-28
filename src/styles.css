@@ -13,6 +13,7 @@ section{max-width:1120px;margin:0 auto;padding:130px 24px 0}
 .chips{display:flex;flex-wrap:wrap;gap:7px}.chips li{padding:6px 12px;border-radius:9px;background:var(--bg);font-size:14.500px;font-weight:500;color:#33425f;transition:background .2s,color .2s}.chips li:hover,.chips .lang{background:#dfeaff;color:#0a45c4}
 
 .nav{position:fixed;z-index:20;inset:0 0 auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:18px max(24px,calc(50vw - 600px));color:#fff;transition:color .3s,background .3s,box-shadow .3s}
+.nav.moved{background:#0014a066;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
 .nav.day{color:var(--ink);background:#ffffffd9;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 1px var(--line)}
 .logo{display:flex;align-items:center;gap:11px;font-size:20px;font-weight:500;letter-spacing:-.01em}.logo svg{width:29px;fill:currentColor}
 .nav nav{display:flex;gap:34px;font-size:15.500px}.nav nav a{opacity:.86;transition:opacity .2s}.nav nav a:hover{opacity:1}
