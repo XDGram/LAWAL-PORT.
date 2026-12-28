@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import Lenis from 'lenis';
-import DataDisc from './components/DataDisc';
+import Mascot from './components/Mascot';
 import Glass from './components/Glass';
 import Hero from './components/Hero';
 import Work from './components/Work';
@@ -20,7 +20,7 @@ export default function App() {
 
   return (
     <>
-      <DataDisc still={still} />
+      <Mascot still={still} />
       <header className="nav">
         <a className="logo" href="#top" aria-label="Goodness Lawal, back to top"><i /></a>
         <Glass radius={99} className="menu"><nav>{links.map(([t, h]) => <a key={h} href={h}>{t}</a>)}</nav></Glass>

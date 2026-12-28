@@ -3,6 +3,36 @@ import gsap from 'gsap';
 import Glass from './Glass';
 import { portrait, projects, roles, skills } from '../content';
 
+const script = [
+  ['$ whoami', 'goodness_lawal'],
+  ['$ ls skills/', 'data   ai   web'],
+  ['$ ls projects | wc -l', String(projects.length)],
+  ['$ ./say_hello', 'Sannu! Hello!'],
+];
+
+/** Types the script above, line by line, then starts again. */
+function Terminal({ still }: { still: boolean }) {
+  const [step, setStep] = useState(still ? Infinity : 0);
+  const total = script.reduce((n, [cmd]) => n + cmd.length + 8, 0);
+  useEffect(() => {
+    if (still) return;
+    const t = setInterval(() => setStep((n) => (n > total + 50 ? 0 : n + 1)), 75);
+    return () => clearInterval(t);
+  }, [still, total]);
+  let left = step;
+  const rows = script.map(([cmd, out]) => {
+    const typed = Math.max(0, Math.min(cmd.length, left)), done = left > cmd.length + 3, active = left >= 0 && left <= cmd.length + 8;
+    left -= cmd.length + 8;
+    return { cmd: cmd.slice(0, typed), out: done ? out : '', active };
+  });
+  return (
+    <div className="terminal" aria-hidden="true">
+      <header><i /><i /><i /><span>goodness@abuja</span></header>
+      <pre>{rows.map((r, n) => (r.cmd || r.active) && <div key={n}><b>{r.cmd}</b>{r.active && !r.out && <u />}{r.out && `\n${r.out}`}</div>)}</pre>
+    </div>
+  );
+}
+
 function RoleCard() {
   const [i, setI] = useState(0);
   const [open, setOpen] = useState(false);
@@ -61,7 +91,7 @@ function ProjectCard() {
         {shown.map((p, n) => (
           <li key={p.repo} style={{ animationDelay: `${n * 60}ms` }}>
             <a href={`https://github.com/0xlawal/${p.repo}`} target="_blank" rel="noreferrer">
-              <i className={`dot ${p.art}`} aria-hidden="true" /><span><small>{p.tech}</small>{p.name}</span><b aria-hidden="true">↗</b>
+              <img className="thumb" src={`./work/${p.art}.webp`} alt="" draggable={false} /><span><small>{p.tech}</small>{p.name}</span><b aria-hidden="true">↗</b>
             </a>
           </li>
         ))}
@@ -86,7 +116,7 @@ export default function Hero({ still }: { still: boolean }) {
   return (
     <section className="hero" id="top" ref={root}>
       <div className="hero-copy">
-        <p className="tag"><i />AI &amp; Data Generalist in Abuja, Nigeria</p>
+        <p className="tag">AI &amp; Data Generalist, based in Abuja</p>
         <h1>Practical <em>data &amp; AI</em> solutions, built end to end</h1>
         <p className="sub">I’m Goodness Lawal. I analyse data, engineer prompts, work with machine learning and ship websites, from requirements through delivery.</p>
         <div className="actions">
@@ -95,6 +125,7 @@ export default function Hero({ still }: { still: boolean }) {
         </div>
       </div>
       <div className="stage">
+        <Terminal still={still} />
         {portrait && <img className="person" src={portrait} alt="Goodness Lawal" />}
         <div className="float f-role"><RoleCard /></div>
         <div className="float f-skill"><SkillCard /></div>
