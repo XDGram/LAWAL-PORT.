@@ -2,6 +2,7 @@ import type { IconName } from './components/Icon';
 
 export const contact = {
   phone: '+234 902 628 3946',
+  email: 'aroleomolawal@gmail.com',
   github: 'https://github.com/0xlawal',
   linkedin: 'https://linkedin.com/in/lawal-goodness-60504339a',
 };

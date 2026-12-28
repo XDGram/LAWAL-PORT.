@@ -70,6 +70,7 @@ h1{max-width:760px;margin:30px 0 18px;font-size:clamp(40px,4.700vw,66px)}
 
 .contact{position:relative;max-width:none;margin-top:90px;min-height:1120px;padding:470px 24px 0;color:#fff;text-align:center;overflow:clip;background:linear-gradient(#fff 2%,#d5efff 9%,#7bcfff 17%,#1aa4ff 25%,#0573ff 34%,#0038e6 45%,#0014a0 62%,#000a4e 80%,#00021f)}
 .contact h2{max-width:760px;font-size:clamp(42px,5.600vw,78px)}.contact .words>p{margin-top:16px;color:#eaf4ff}.contact .btn{font-size:20px;padding:17px 32px}
+.reach{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:16px}.reach a{padding:12px 20px;border-radius:99px;background:#ffffff1c;box-shadow:inset 0 0 0 1px #ffffff4d;font-size:17px;font-weight:500;transition:background .25s,color .25s}.reach a:hover{background:#fff;color:var(--ink)}
 footer{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 30px;padding:26px max(24px,calc(50vw - 560px));font-size:15px;color:#c3d6ff;background:linear-gradient(#00021f00,#00021f)}footer span:last-child{display:flex;gap:24px}footer a:hover{color:#fff}
 
 @media(max-width:860px){

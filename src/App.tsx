@@ -111,13 +111,18 @@ export default function App() {
         </section>
 
         <section className="contact" id="contact">
-          <Suspense fallback={null}><Globe still={still} wide={{ x: 0.5, y: 1.0, r: 0.25, text: 0.515 }} narrow={{ x: 0.5, y: 0.96, r: 0.6, text: 0.4 }} /></Suspense>
+          <Suspense fallback={null}><Globe still={still} wide={{ x: 0.5, y: 1.0, r: 0.25, text: 0.54 }} narrow={{ x: 0.5, y: 0.96, r: 0.6, text: 0.44 }} /></Suspense>
           <div className="words">
             <h2>Have something in mind?</h2>
             <p>A dataset, a model or a website. Call or send a message.</p>
             <a className="btn" href={`tel:${contact.phone.replace(/\s/g, '')}`}>{contact.phone}</a>
+            <div className="reach">
+              <a href={`mailto:${contact.email}`}>{contact.email}</a>
+              <a href={contact.linkedin} {...out}>LinkedIn ↗</a>
+              <a href={contact.github} {...out}>GitHub ↗</a>
+            </div>
           </div>
-          <footer><span>Goodness Lawal, Abuja, Nigeria</span><span><a href={contact.linkedin} {...out}>LinkedIn ↗</a><a href={contact.github} {...out}>GitHub ↗</a></span></footer>
+          <footer><span>Goodness Lawal, Abuja, Nigeria</span><span><a href="#top">Back to top ↑</a></span></footer>
         </section>
       </main>
     </>
