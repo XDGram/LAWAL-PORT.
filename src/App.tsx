@@ -34,10 +34,7 @@ function Hero() {
         <span aria-hidden="true">{['Py', 'SQL', 'TS', 'JS'].map((t) => <i key={t}>{t}</i>)}</span>
         <small><b>{projects.length} projects</b> built and<br />shared on GitHub</small>
       </a>
-      <div className="stage">
-        <img src="./goodness.webp" width="1115" height="1881" alt="Goodness Lawal wearing a black cap and a checked shirt, holding a phone" fetchPriority="high" draggable={false} />
-        <Suspense fallback={null}><Cubes still={still} /></Suspense>
-      </div>
+      <Suspense fallback={null}><Cubes still={still} /></Suspense>
     </section>
   );
 }

@@ -8,11 +8,9 @@ export function cinema() {
     const wide = !!ctx.conditions?.wide, blur = wide ? 16 : 9;
     const sharp = { filter: 'blur(0px)', opacity: 1, y: 0, scale: 1 };
 
-    // Opening shot: the words drift up and blur while the portrait pushes in, then softens.
-    gsap.fromTo('.hero > :not(.stage)', sharp, { filter: `blur(${blur}px)`, opacity: 0, y: -60, scale: 0.94, stagger: 0.06, ease: 'none', immediateRender: false, scrollTrigger: { trigger: '.hero', start: 'top top', end: wide ? '+=420' : '+=360', scrub: 0.5 } });
-    gsap.timeline({ scrollTrigger: { trigger: '.stage', start: 'top 70%', end: 'bottom 8%', scrub: 0.5 } })
-      .fromTo('.stage', { scale: 1 }, { scale: 1.1, ease: 'none', duration: 0.65, immediateRender: false })
-      .to('.stage', { scale: 1.2, opacity: 0, filter: `blur(${blur}px)`, ease: 'power1.in', duration: 0.35 });
+    // Opening shot: the words drift up and blur while the camera pushes in through the cubes.
+    gsap.fromTo('.hero > :not(.cubes)', sharp, { filter: `blur(${blur}px)`, opacity: 0, y: -60, scale: 0.94, stagger: 0.06, ease: 'none', immediateRender: false, scrollTrigger: { trigger: '.hero', start: 'top top', end: wide ? '+=420' : '+=360', scrub: 0.5 } });
+    gsap.fromTo('.hero', { '--push': 1 }, { '--push': 1.35, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.5 } });
 
     // Headings and tiles rack into focus.
     gsap.utils.toArray<HTMLElement>('.heading > *, .roles article, .tile, .contact > :not(footer)').forEach((el) => {

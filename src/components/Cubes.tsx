@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Canvas, useFrame, useLoader, useThree, type ThreeEvent } from '@react-three/fiber';
+import { Canvas, useFrame, useThree, type ThreeEvent } from '@react-three/fiber';
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -9,33 +9,10 @@ const tones = ['#232120', '#232120', '#8d8a87', '#232120', '#f4f3f1'];
 /** One entry per cube: place on the ring, distance from it, height offset, size. */
 const cubes = Array.from({ length: 13 }, (_, n) => {
   const r = (k: number) => { const v = Math.sin(n * 127.1 + k * 311.7) * 43758.5453; return v - Math.floor(v); };
-  return { angle: ((n + r(1) * 0.55) / 13) * Math.PI * 2, reach: 0.86 + r(2) * 0.26, lift: (r(3) - 0.5) * 0.7, size: n % 4 === 0 ? 0.74 + r(4) * 0.14 : 0.24 + r(4) * 0.3, turn: 0.25 + r(5) * 0.4, tone: tones[n % 5] };
+  return { angle: ((n + r(1) * 0.55) / 13) * Math.PI * 2, reach: 0.94 + r(2) * 0.14, lift: (r(3) - 0.5) * 0.7, size: n % 4 === 0 ? 0.74 + r(4) * 0.14 : 0.24 + r(4) * 0.3, turn: 0.25 + r(5) * 0.4, tone: tones[n % 5] };
 });
 const pointer = { x: 1e4, y: 1e4 };
 addEventListener('pointermove', (e) => { pointer.x = e.clientX; pointer.y = e.clientY; }, { passive: true });
-
-/** Invisible copy of the photo: hides cubes that pass behind, and catches the shadows of cubes in front. */
-function PhotoMask() {
-  const { viewport, size, gl } = useThree(), map = useLoader(THREE.TextureLoader, './goodness.webp');
-  const width = size.width > 600 ? 430 : 310, w = (width / size.height) * viewport.height;
-  const geometry = useMemo(() => {
-    const g = new THREE.PlaneGeometry(1, 1), uv = g.attributes.uv, shown = size.height / ((width * 1881) / 1115);
-    for (let i = 0; i < uv.count; i++) uv.setY(i, uv.getY(i) ? 1 : 1 - shown);
-    return g;
-  }, [size.height, width]);
-  // Fades the shadows out at the same rate as the photo's own fade in styles.css.
-  const tall = useRef({ value: 1 }).current;
-  tall.value = size.height * gl.getPixelRatio();
-  return (
-    <group scale={[w, viewport.height, 1]}>
-      <mesh geometry={geometry} renderOrder={-2}><meshBasicMaterial map={map} alphaTest={0.85} colorWrite={false} /></mesh>
-      <mesh geometry={geometry} renderOrder={-1} receiveShadow><shadowMaterial opacity={0.5} depthFunc={THREE.EqualDepth} depthWrite={false} onBeforeCompile={(s) => {
-        s.uniforms.tall = tall;
-        s.fragmentShader = `uniform float tall;\n${s.fragmentShader}`.replace('#include <fog_fragment>', 'gl_FragColor.a *= clamp((gl_FragCoord.y / tall - 0.02) / 0.36, 0.0, 1.0);\n#include <fog_fragment>');
-      }} /></mesh>
-    </group>
-  );
-}
 
 function Ring({ still }: { still: boolean }) {
   const { viewport, size, gl, scene } = useThree(), group = useRef<THREE.Group>(null!);
@@ -54,12 +31,13 @@ function Ring({ still }: { still: boolean }) {
     const d = Math.min(dt, 0.05), rect = gl.domElement.getBoundingClientRect();
     if (!still) { state.t += d; state.enter = Math.min(1, state.enter + d / 2.4); }
     const seen = viewport.height / rect.height, px = (pointer.x - rect.left - rect.width / 2) * seen, py = -(pointer.y - rect.top - rect.height / 2) * seen;
-    const rx = small ? 1.85 : 3.5, rz = 2.1, k = small ? 0.62 : 1;
+    const rx = small ? viewport.width / 2 + 0.12 : Math.min(viewport.width / 2 - 0.75, 4.6), ry = small ? 1.95 : 2.05, k = small ? 0.6 : 1;
+    const round = (v: number) => Math.sign(v) * Math.abs(v) ** 0.62;
     group.current.children.forEach((m, n) => {
       const c = cubes[n], b = body[n], e = 1 - Math.pow(1 - THREE.MathUtils.clamp(state.enter * 1.7 - n * 0.054, 0, 1), 3);
       const a = c.angle + state.t * 0.17 - (1 - e) * 2.4, far = c.reach + (1 - e) * 1.9;
-      // The ring is tilted: high behind the head, low in front of the shirt, so the face stays clear.
-      const x = Math.cos(a) * rx * far, z = Math.sin(a) * rz * far, y = 0.35 - Math.sin(a) * 1.35 + c.lift * k + Math.sin(state.t * 0.9 + n * 2) * 0.07;
+      // A rounded-rectangle path around the headline, so the words stay clear.
+      const side = Math.abs(Math.cos(a)), x = round(Math.cos(a)) * rx * far, z = Math.sin(a * 2 + n) * 0.8, y = round(Math.sin(a)) * ry * (1 + (far - c.reach)) + c.lift * k * side + Math.sin(state.t * 0.9 + n * 2) * 0.07;
       if (!b.held) {
         const dx = x + b.x - px, dy = y + b.y - py, near = Math.hypot(dx, dy), push = near < 1.2 ? (1.2 - near) * 14 : 0;
         b.vx += (dx / (near || 1) * push - b.x * 9 - b.vx * 3.6) * d;
@@ -69,7 +47,7 @@ function Ring({ still }: { still: boolean }) {
       b.spin = THREE.MathUtils.damp(b.spin, b.goal, 3, d);
       m.position.set(x + b.x, y + b.y, z);
       m.rotation.set(state.t * c.turn + n + b.y * 0.8, state.t * c.turn * 0.8 + n * 2 + b.spin + b.x * 0.8, n * 0.5);
-      m.scale.setScalar(Math.max(0.001, c.size * k * e));
+      m.scale.setScalar(Math.max(0.001, c.size * k * e * (0.62 + side * 0.38)));
     });
   });
 
@@ -102,7 +80,6 @@ export default function Cubes({ still }: { still: boolean }) {
     <div ref={ref} className="cubes" aria-hidden="true">
       <Canvas resize={{ offsetSize: true }} shadows="percentage" dpr={[1, 2]} frameloop={on ? 'always' : 'never'} camera={{ position: [0, 0, 20.1], fov: 16 }} style={{ touchAction: 'pan-y' }}>
         <directionalLight position={[-1.5, 3, 9]} intensity={1.7} castShadow shadow-mapSize={[1024, 1024]} shadow-camera-left={-5} shadow-camera-right={5} shadow-camera-top={5} shadow-camera-bottom={-5} shadow-radius={6} />
-        <PhotoMask />
         <Ring still={still} />
       </Canvas>
     </div>
