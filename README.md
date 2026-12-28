@@ -1,6 +1,6 @@
 # Goodness Lawal: portfolio
 
-React, TypeScript, GSAP and Lenis, built with Vite.
+React, TypeScript, Three.js (React Three Fiber), GSAP and Lenis, built with Vite.
 
 ```bash
 npm install

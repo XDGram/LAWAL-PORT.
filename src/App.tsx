@@ -1,10 +1,12 @@
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { cinema } from './cinema';
 import DemoPanel from './components/Demos';
 import { contact, projects, roles, skills } from './content';
 
+const Cubes = lazy(() => import('./components/Cubes'));
 gsap.registerPlugin(ScrollTrigger);
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const links = [['Home', '#top'], ['Work', '#work'], ['Experience', '#experience'], ['Skills', '#skills']];
@@ -25,7 +27,7 @@ function Hero() {
   return (
     <section className="hero" id="top">
       <p className="tag">AI &amp; Data Generalist</p>
-      <h1>Goodness Lawal<br />data into <em>action</em></h1>
+      <h1>Goodness Lawal<br />data into action</h1>
       <p className="sub">I analyse data, engineer prompts, work with machine learning and ship websites end to end.</p>
       <a className="btn" href="#work">See My Work</a>
       <a className="proof" href={contact.github} target="_blank" rel="noreferrer">
@@ -34,6 +36,7 @@ function Hero() {
       </a>
       <div className="stage">
         <img src="./goodness.webp" width="1115" height="1881" alt="Goodness Lawal wearing a black cap and a checked shirt, holding a phone" fetchPriority="high" draggable={false} />
+        <Suspense fallback={null}><Cubes still={still} /></Suspense>
       </div>
     </section>
   );
@@ -54,7 +57,7 @@ function About() {
   useEffect(() => {
     if (still) return;
     const ctx = gsap.context(() => {
-      gsap.fromTo('.w', { color: '#b4b4b4' }, { color: '#1b1b1b', stagger: 0.1, ease: 'none', scrollTrigger: { trigger: ref.current, start: 'top 78%', end: 'bottom 45%', scrub: 0.4 } });
+      gsap.fromTo('.w', { color: '#b4b4b4', filter: 'blur(5px)' }, { color: '#1b1b1b', filter: 'blur(0px)', stagger: 0.1, ease: 'none', scrollTrigger: { trigger: ref.current, start: 'top 78%', end: 'bottom 45%', scrub: 0.4 } });
       gsap.from('.mini', { scale: 0.4, opacity: 0, rotate: 14, stagger: 0.15, duration: 0.8, ease: 'back.out(1.8)', scrollTrigger: { trigger: ref.current, start: 'top 75%' } });
     }, ref);
     return () => ctx.revert();
@@ -70,7 +73,7 @@ function Experience() {
   const [open, setOpen] = useState(0);
   return (
     <section id="experience">
-      <Heading a="Where I’ve" b="worked" sub="Data, prompts, IT and the web. Open a role to see what I did." />
+      <Heading title="Where I’ve worked" sub="Data, prompts, IT and the web. Open a role to see what I did." />
       <div className="roles">
         {roles.map((r, i) => (
           <article key={r.title} className={open === i ? 'on' : ''}>
@@ -85,25 +88,27 @@ function Experience() {
   );
 }
 
-const Heading = ({ a, b, sub }: { a: string; b: string; sub: string }) => <div className="heading"><h2>{a} <em>{b}</em></h2><p>{sub}</p></div>;
+const Heading = ({ title, sub }: { title: string; sub: string }) => <div className="heading"><h2>{title}</h2><p>{sub}</p></div>;
 
 export default function App() {
   useEffect(() => {
     if (still) return;
     const lenis = new Lenis({ autoRaf: true, anchors: true });
     lenis.on('scroll', ScrollTrigger.update);
-    return () => lenis.destroy();
+    const stop = cinema();
+    return () => { stop(); lenis.destroy(); };
   }, []);
 
   return (
     <>
       <Nav />
+      <div className="lens top" aria-hidden="true" /><div className="lens bottom" aria-hidden="true" />
       <main>
         <Hero />
         <About />
 
         <section id="work">
-          <Heading a="Selected" b="work" sub="Six projects, all on GitHub. Each panel is a small sketch of the idea, so go ahead and tap it." />
+          <Heading title="Selected work" sub="Six projects, all on GitHub. Each panel is a small sketch of the idea, so go ahead and tap it." />
           <div className="cards">
             {projects.map((p, n) => (
               <article className="card" key={p.name}>
@@ -122,7 +127,7 @@ export default function App() {
         <Experience />
 
         <section id="skills">
-          <Heading a="What I" b="work with" sub="The tools and methods behind the projects." />
+          <Heading title="What I work with" sub="The tools and methods behind the projects." />
           <div className="grid">
             {skills.map((s) => <div className="tile" key={s.key}><h3>{s.title}</h3><ul className="chips">{s.items.map((x) => <li key={x}>{x}</li>)}</ul></div>)}
             <div className="tile"><h3>Education</h3><p>Bayero University Kano<br />University education, Kano, Nigeria</p></div>
@@ -132,7 +137,7 @@ export default function App() {
         </section>
 
         <section className="contact" id="contact">
-          <h2>Have something<br />in <em>mind?</em></h2>
+          <h2>Have something<br />in mind?</h2>
           <p>A dataset, a model or a website. Call or send a message.</p>
           <a className="btn light" href={`tel:${contact.phone.replace(/\s/g, '')}`}>{contact.phone}</a>
           <footer><span>Goodness Lawal, Abuja, Nigeria</span><span><a href={contact.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a><a href={contact.github} target="_blank" rel="noreferrer">GitHub ↗</a></span></footer>
