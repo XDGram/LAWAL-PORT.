@@ -4,28 +4,14 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 /** Scroll-driven camera feel: scenes pull focus as they arrive and fall out of focus as they leave. */
 export function cinema() {
   const mm = gsap.matchMedia();
-  mm.add({ wide: '(min-width:861px) and (min-height:680px)', any: 'all' }, (ctx) => {
-    const wide = !!ctx.conditions?.wide, blur = wide ? 16 : 9;
-    const sharp = { filter: 'blur(0px)', opacity: 1, y: 0, scale: 1 };
-
-    // Opening shot: the words drift up and blur while the camera pushes in through the cubes.
-    gsap.fromTo('.hero > :not(.cubes)', sharp, { filter: `blur(${blur}px)`, opacity: 0, y: -60, scale: 0.94, stagger: 0.06, ease: 'none', immediateRender: false, scrollTrigger: { trigger: '.hero', start: 'top top', end: wide ? '+=420' : '+=360', scrub: 0.5 } });
-    gsap.fromTo('.hero', { '--push': 1 }, { '--push': 1.35, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.5 } });
-
-    // Headings and tiles rack into focus.
-    gsap.utils.toArray<HTMLElement>('.heading > *, .roles article, .tile, .contact > :not(footer)').forEach((el) => {
-      gsap.from(el, { filter: `blur(${blur}px)`, opacity: 0, y: 70, scale: 1.06, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 104%', end: 'top 74%', scrub: 0.6 } });
+  mm.add({ wide: '(min-width:861px)', any: 'all' }, (ctx) => {
+    const wide = !!ctx.conditions?.wide, blur = wide ? 14 : 8;
+    gsap.fromTo('.hero .words > *', { filter: 'blur(0px)', opacity: 1, y: 0 }, { filter: `blur(${blur}px)`, opacity: 0, y: -70, stagger: 0.05, ease: 'none', immediateRender: false, scrollTrigger: { trigger: '.hero', start: 'top top', end: '+=460', scrub: 0.5 } });
+    gsap.fromTo('.hero .globe', { scale: 1, y: 0 }, { scale: 1.22, y: 90, ease: 'none', immediateRender: false, scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.5 } });
+    gsap.utils.toArray<HTMLElement>('.heading > *, .roles article, .tile, .contact .words > *').forEach((el) => {
+      gsap.from(el, { filter: `blur(${blur}px)`, opacity: 0, y: 50, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 102%', end: 'top 78%', scrub: 0.6 } });
     });
-    ScrollTrigger.create({ trigger: '.contact', start: 'top bottom', end: 'bottom bottom', scrub: 0.6, animation: gsap.from('.contact', { scale: 0.9, ease: 'power1.out' }) });
-
-    gsap.to('.lens.bottom', { opacity: 0, ease: 'none', scrollTrigger: { trigger: '.contact', start: 'top 80%', end: 'top 50%', scrub: true } });
-
-    // Project cards: each one sinks out of focus as the next slides over it.
-    const cards = gsap.utils.toArray<HTMLElement>('.card');
-    cards.forEach((card, n) => {
-      gsap.from(card.children, { filter: `blur(${blur}px)`, opacity: 0, y: 50, stagger: 0.12, ease: 'power2.out', scrollTrigger: { trigger: card, start: 'top 98%', end: 'top 50%', scrub: 0.6 } });
-      if (wide && cards[n + 1]) gsap.to(card, { scale: 0.9, filter: 'blur(10px)', ease: 'none', scrollTrigger: { trigger: cards[n + 1], start: 'top 85%', end: 'top 104px', scrub: 0.4 } });
-    });
+    gsap.from('.app', { filter: `blur(${blur}px)`, opacity: 0, y: 90, scale: 0.94, rotateX: wide ? 14 : 0, transformPerspective: 1400, transformOrigin: '50% 0', ease: 'power2.out', scrollTrigger: { trigger: '.app', start: 'top 100%', end: 'top 55%', scrub: 0.6 } });
   });
   document.fonts.ready.then(() => ScrollTrigger.refresh());
   return () => mm.revert();

@@ -11,3 +11,4 @@ npm run dev
 
 - Text, projects and links: `src/content.ts`
 - Project demos: `src/components/Demos.tsx`
+- Globe: `src/components/Globe.tsx`, with the world map in `public/earth.png` (Natural Earth, public domain)

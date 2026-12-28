@@ -1,91 +1,69 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { cinema } from './cinema';
 import DemoPanel from './components/Demos';
+import Icon, { type IconName } from './components/Icon';
 import { contact, projects, roles, skills } from './content';
+import { still } from './live';
 
-const Cubes = lazy(() => import('./components/Cubes'));
+const Globe = lazy(() => import('./components/Globe'));
 gsap.registerPlugin(ScrollTrigger);
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const links = [['Home', '#top'], ['Work', '#work'], ['Experience', '#experience'], ['Skills', '#skills']];
+const links = [['Work', '#work'], ['Experience', '#experience'], ['Skills', '#skills'], ['Contact', '#contact']];
+const out = { target: '_blank', rel: 'noreferrer' };
 
 function Nav() {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(false), [day, setDay] = useState(false);
+  useEffect(() => {
+    // White text over the night sky, dark text over the white page.
+    const read = () => { const end = document.querySelector('#contact')!.getBoundingClientRect(); setDay(scrollY > innerHeight * 0.8 && end.top + end.height * 0.24 > 40); };
+    read();
+    addEventListener('scroll', read, { passive: true });
+    return () => removeEventListener('scroll', read);
+  }, []);
+  const close = () => setOpen(false);
   return (
-    <header className={`nav ${open ? 'open' : ''}`}>
-      <a className="logo" href="#top" aria-label="Goodness Lawal, back to top">lawal</a>
-      <nav id="menu">{links.map(([t, h]) => <a key={h} href={h} onClick={() => setOpen(false)}>{t}</a>)}</nav>
-      <a className="cta" href="#contact" onClick={() => setOpen(false)}>Let’s Talk</a>
+    <header className={`nav ${day ? 'day' : ''} ${open ? 'open' : ''}`}>
+      <a className="logo" href="#top" onClick={close}><svg viewBox="0 0 30 20" aria-hidden="true">{[[3, 17], [9, 17], [9, 11], [15, 5], [15, 11], [21, 11], [21, 17], [27, 17]].map(([x, y]) => <circle key={`${x}${y}`} cx={x} cy={y} r="2.3" />)}</svg>Goodness Lawal</a>
+      <nav id="menu">{links.map(([t, h]) => <a key={h} href={h} onClick={close}>{t}</a>)}</nav>
+      <a className="cta" href={`tel:${contact.phone.replace(/\s/g, '')}`}>Call me</a>
       <button className="burger" aria-expanded={open} aria-controls="menu" aria-label="Menu" onClick={() => setOpen(!open)}><i /><i /></button>
     </header>
   );
 }
 
-function Hero() {
+function Work() {
+  const [n, setN] = useState(0), p = projects[n];
   return (
-    <section className="hero" id="top">
-      <p className="tag">AI &amp; Data Generalist</p>
-      <h1>Goodness Lawal<br />data into action</h1>
-      <p className="sub">I analyse data, engineer prompts, work with machine learning and ship websites end to end.</p>
-      <a className="btn" href="#work">See My Work</a>
-      <a className="proof" href={contact.github} target="_blank" rel="noreferrer">
-        <span aria-hidden="true">{['Py', 'SQL', 'TS', 'JS'].map((t) => <i key={t}>{t}</i>)}</span>
-        <small><b>{projects.length} projects</b> built and<br />shared on GitHub</small>
-      </a>
-      <Suspense fallback={null}><Cubes still={still} /></Suspense>
-    </section>
-  );
-}
-
-function Mini({ kind, label }: { kind: 'data' | 'prompt' | 'web'; label: string }) {
-  return (
-    <span className={`mini ${kind}`} aria-hidden="true">
-      <span className="frame"><s /><s /><s /><span>{Array.from({ length: kind === 'data' ? 5 : 3 }, (_, n) => <i key={n} />)}</span></span>
-      <span className="cursor"><svg viewBox="0 0 16 16"><path d="M1 1l5.200 14 2.500-6.300L15 6.200z" /></svg><b>{label}</b></span>
-    </span>
-  );
-}
-
-const words = (t: string) => t.split(' ').map((w, n) => <span className="w" key={w + n}>{w} </span>);
-function About() {
-  const ref = useRef<HTMLParagraphElement>(null);
-  useEffect(() => {
-    if (still) return;
-    const ctx = gsap.context(() => {
-      gsap.fromTo('.w', { color: '#b4b4b4', filter: 'blur(5px)' }, { color: '#1b1b1b', filter: 'blur(0px)', stagger: 0.1, ease: 'none', scrollTrigger: { trigger: ref.current, start: 'top 78%', end: 'bottom 45%', scrub: 0.4 } });
-      gsap.from('.mini', { scale: 0.4, opacity: 0, rotate: 14, stagger: 0.15, duration: 0.8, ease: 'back.out(1.8)', scrollTrigger: { trigger: ref.current, start: 'top 75%' } });
-    }, ref);
-    return () => ctx.revert();
-  }, []);
-  return (
-    <section className="about"><p ref={ref}>
-      {words('I’m a data and AI generalist')}<Mini kind="data" label="Data" /> {words('focused on clear, useful')}<Mini kind="prompt" label="Prompts" /> {words('answers. I turn messy data and ideas into tools people can use.')}<Mini kind="web" label="Web" />
-    </p></section>
-  );
-}
-
-function Experience() {
-  const [open, setOpen] = useState(0);
-  return (
-    <section id="experience">
-      <Heading title="Where I’ve worked" sub="Data, prompts, IT and the web. Open a role to see what I did." />
-      <div className="roles">
-        {roles.map((r, i) => (
-          <article key={r.title} className={open === i ? 'on' : ''}>
-            <h3><button aria-expanded={open === i} aria-controls={`role-${i}`} onClick={() => setOpen(open === i ? -1 : i)}>
-              <i className="num">{i + 1}</i><span>{r.title}</span><small>{r.org}</small><i className="plus" aria-hidden="true" />
-            </button></h3>
-            <div className="fold" id={`role-${i}`} inert={open !== i}><ul>{r.points.map((p) => <li key={p}>{p}</li>)}</ul></div>
-          </article>
-        ))}
+    <section id="work">
+      <Heading title="Real problems, working tools">I’ve built {projects.length} projects for <b>health, trade, jobs, language and local services.</b></Heading>
+      <div className="app">
+        <div className="side" role="tablist" aria-label="Projects">
+          {projects.map((x, k) => <button key={x.name} role="tab" id={`tab-${k}`} aria-selected={k === n} aria-controls="project" className={k === n ? 'on' : ''} onClick={() => setN(k)}><span>{k + 1}</span>{x.name}</button>)}
+        </div>
+        <div className="main" role="tabpanel" id="project" aria-labelledby={`tab-${n}`}>
+          <div className="crumbs">
+            <span><button aria-label="Previous project" onClick={() => setN((n + projects.length - 1) % projects.length)}>‹</button><button aria-label="Next project" onClick={() => setN((n + 1) % projects.length)}>›</button>All projects</span>
+            <span>{p.name}<i>{n + 1} of {projects.length}</i></span>
+          </div>
+          <div className="body" key={p.name}>
+            <div className="about">
+              <ul className="chips"><li className="lang">{p.tech}</li>{p.parts.map((x) => <li key={x}>{x}</li>)}</ul>
+              <h3>{p.name}</h3>
+              <p>{p.blurb}</p>
+              <a className="btn dark" href={`${contact.github}/${p.repo}`} {...out}>View on GitHub ↗</a>
+            </div>
+            <div className="try"><small>Try the idea</small><DemoPanel demo={p.demo} /></div>
+          </div>
+        </div>
       </div>
     </section>
   );
 }
 
-const Heading = ({ title, sub }: { title: string; sub: string }) => <div className="heading"><h2>{title}</h2><p>{sub}</p></div>;
+const Heading = ({ title, children }: { title: string; children: React.ReactNode }) => <div className="heading"><h2>{title}</h2><p>{children}</p></div>;
+const Tile = ({ icon, title, children }: { icon: IconName; title: string; children: React.ReactNode }) => <div className="tile"><Icon name={icon} /><h3>{title}</h3>{children}</div>;
 
 export default function App() {
   useEffect(() => {
@@ -99,45 +77,47 @@ export default function App() {
   return (
     <>
       <Nav />
-      <div className="lens top" aria-hidden="true" /><div className="lens bottom" aria-hidden="true" />
       <main>
-        <Hero />
-        <About />
+        <section className="hero" id="top">
+          <div className="sky" aria-hidden="true" />
+          <Suspense fallback={null}><Globe still={still} wide={{ x: 0.5, y: 0.73, r: 0.165, text: 0.31 }} narrow={{ x: 0.5, y: 0.76, r: 0.4, text: 0.25 }} /></Suspense>
+          <div className="words">
+            <a className="news" href={`${contact.github}/${projects[0].repo}`} {...out}><i>Project</i>Sannu AI, for talking across languages ›</a>
+            <h1>Turn messy data into tools people can use</h1>
+            <p>I’m Goodness Lawal, an AI and data generalist in Abuja. I analyse data, engineer prompts, and build websites from start to finish.</p>
+            <a className="btn" href="#work">See my work</a>
+          </div>
+        </section>
 
-        <section id="work">
-          <Heading title="Selected work" sub="Six projects, all on GitHub. Each panel is a small sketch of the idea, so go ahead and tap it." />
-          <div className="cards">
-            {projects.map((p, n) => (
-              <article className="card" key={p.name}>
-                <div className="info">
-                  <i className="num">{n + 1}</i>
-                  <h3>{p.name}</h3>
-                  <p>{p.blurb}</p>
-                  <div><span className="tech">{p.tech}</span><a href={`${contact.github}/${p.repo}`} target="_blank" rel="noreferrer" aria-label={`${p.name} on GitHub`}>View on GitHub ↗</a></div>
-                </div>
-                <DemoPanel demo={p.demo} />
-              </article>
+        <Work />
+
+        <section id="experience">
+          <Heading title="Where I’ve worked">Hands-on roles across <b>AI, data, IT and the web.</b></Heading>
+          <div className="roles">
+            {roles.map((r) => (
+              <article key={r.title}><Icon name={r.icon} /><div><small>{r.org}</small><h3>{r.title}</h3></div><ul>{r.points.map((p) => <li key={p}>{p}</li>)}</ul></article>
             ))}
           </div>
         </section>
 
-        <Experience />
-
         <section id="skills">
-          <Heading title="What I work with" sub="The tools and methods behind the projects." />
+          <Heading title="What I work with">The tools and methods <b>behind the projects.</b></Heading>
           <div className="grid">
-            {skills.map((s) => <div className="tile" key={s.key}><h3>{s.title}</h3><ul className="chips">{s.items.map((x) => <li key={x}>{x}</li>)}</ul></div>)}
-            <div className="tile"><h3>Education</h3><p>Bayero University Kano<br />University education, Kano, Nigeria</p></div>
-            <div className="tile"><h3>Certifications</h3><p>Data Analyst, Udemy<br />Data Analyst, Early Code Institute</p></div>
-            <div className="tile"><h3>Languages</h3><p>English, spoken</p></div>
+            {skills.map((s) => <Tile key={s.title} icon={s.icon} title={s.title}><ul className="chips">{s.items.map((x) => <li key={x}>{x}</li>)}</ul></Tile>)}
+            <Tile icon="cap" title="Education"><p><b>Bayero University Kano</b><br />University education, Kano, Nigeria</p></Tile>
+            <Tile icon="award" title="Certifications"><p><b>Data Analyst</b>, Udemy<br /><b>Data Analyst</b>, Early Code Institute</p></Tile>
+            <Tile icon="chat" title="Languages"><p><b>English</b>, spoken</p></Tile>
           </div>
         </section>
 
         <section className="contact" id="contact">
-          <h2>Have something<br />in mind?</h2>
-          <p>A dataset, a model or a website. Call or send a message.</p>
-          <a className="btn light" href={`tel:${contact.phone.replace(/\s/g, '')}`}>{contact.phone}</a>
-          <footer><span>Goodness Lawal, Abuja, Nigeria</span><span><a href={contact.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a><a href={contact.github} target="_blank" rel="noreferrer">GitHub ↗</a></span></footer>
+          <Suspense fallback={null}><Globe still={still} wide={{ x: 0.5, y: 1.0, r: 0.25, text: 0.515 }} narrow={{ x: 0.5, y: 0.96, r: 0.6, text: 0.4 }} /></Suspense>
+          <div className="words">
+            <h2>Have something in mind?</h2>
+            <p>A dataset, a model or a website. Call or send a message.</p>
+            <a className="btn" href={`tel:${contact.phone.replace(/\s/g, '')}`}>{contact.phone}</a>
+          </div>
+          <footer><span>Goodness Lawal, Abuja, Nigeria</span><span><a href={contact.linkedin} {...out}>LinkedIn ↗</a><a href={contact.github} {...out}>GitHub ↗</a></span></footer>
         </section>
       </main>
     </>
