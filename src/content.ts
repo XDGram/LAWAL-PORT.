@@ -1,20 +1,17 @@
-/** Set to e.g. './goodness.webp' (a transparent cut-out in /public) to show the portrait in the hero. */
-export const portrait: string | null = './goodness.webp';
-
 export const contact = {
   phone: '+234 902 628 3946',
   github: 'https://github.com/0xlawal',
   linkedin: 'https://linkedin.com/in/lawal-goodness-60504339a',
 };
 
-export type Art = 'gauge' | 'ledger' | 'queue' | 'verify' | 'match' | 'chat';
-export const projects: { name: string; blurb: string; tech: string; repo: string; art: Art }[] = [
-  { name: 'GenServe OS', blurb: 'Work management for Nigerian generator service companies: assets, maintenance, work orders and technician reports.', tech: 'TypeScript', repo: 'genserve-os', art: 'gauge' },
-  { name: 'Receivables Desk', blurb: 'A trade receivables desk for FMCG distributors, covering cash application and collections.', tech: 'JavaScript', repo: 'receivables-desk', art: 'ledger' },
-  { name: 'Qless', blurb: 'Digital queues and appointments for service businesses.', tech: 'TypeScript', repo: 'qless', art: 'queue' },
-  { name: 'DrugCheck', blurb: 'A verification aid for checking medicines against the NAFDAC registry.', tech: 'TypeScript', repo: 'drug_checkerv1.1', art: 'verify' },
-  { name: 'Job Aggregator', blurb: 'Nigerian job listings in one place, with AI-powered matching.', tech: 'Python', repo: 'job-aggregator-nigerian', art: 'match' },
-  { name: 'Sannu AI', blurb: 'A tool that helps people communicate across language barriers.', tech: 'Python', repo: 'hausa-ai-v1', art: 'chat' },
+export type Demo = 'chat' | 'orders' | 'queue' | 'ledger' | 'verify' | 'match';
+export const projects: { name: string; blurb: string; tech: string; repo: string; demo: Demo }[] = [
+  { name: 'Sannu AI', blurb: 'A tool that helps people communicate across language barriers.', tech: 'Python', repo: 'hausa-ai-v1', demo: 'chat' },
+  { name: 'GenServe OS', blurb: 'Work management for Nigerian generator service companies: assets, maintenance, work orders and technician reports.', tech: 'TypeScript', repo: 'genserve-os', demo: 'orders' },
+  { name: 'Qless', blurb: 'Digital queues and appointments for service businesses.', tech: 'TypeScript', repo: 'qless', demo: 'queue' },
+  { name: 'Receivables Desk', blurb: 'A trade receivables desk for FMCG distributors, covering cash application and collections.', tech: 'JavaScript', repo: 'receivables-desk', demo: 'ledger' },
+  { name: 'DrugCheck', blurb: 'A verification aid for checking medicines against the NAFDAC registry.', tech: 'TypeScript', repo: 'drug_checkerv1.1', demo: 'verify' },
+  { name: 'Job Aggregator', blurb: 'Nigerian job listings in one place, with AI-powered matching.', tech: 'Python', repo: 'job-aggregator-nigerian', demo: 'match' },
 ];
 
 export const roles = [
@@ -26,6 +23,6 @@ export const roles = [
 
 export const skills = [
   { key: 'Data', title: 'Data & analytics', items: ['Python', 'SQL', 'pandas', 'Tableau', 'Trend analysis', 'Dashboard development', 'Recurring-report automation'] },
-  { key: 'AI', title: 'AI & machine learning', items: ['Prompt engineering', 'AI training', 'RAG', 'LangChain', 'Hugging Face', 'PyTorch', 'scikit-learn'] },
+  { key: 'AI', title: 'AI & machine learning', items: ['Prompt engineering', 'AI training', 'Retrieval-augmented generation (RAG)', 'LangChain', 'Hugging Face', 'PyTorch', 'scikit-learn'] },
   { key: 'Web', title: 'Web development', items: ['Requirements gathering', 'Website development', 'Deployment', 'End-to-end delivery'] },
 ];
