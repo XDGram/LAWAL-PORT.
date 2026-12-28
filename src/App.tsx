@@ -1,11 +1,10 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import DemoPanel from './components/Demos';
 import { contact, projects, roles, skills } from './content';
 
-const Props3D = lazy(() => import('./components/Props3D'));
 gsap.registerPlugin(ScrollTrigger);
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const links = [['Home', '#top'], ['Work', '#work'], ['Experience', '#experience'], ['Skills', '#skills']];
@@ -35,7 +34,6 @@ function Hero() {
       </a>
       <div className="stage">
         <img src="./goodness.webp" width="1115" height="1881" alt="Goodness Lawal wearing a black cap and a checked shirt, holding a phone" fetchPriority="high" draggable={false} />
-        <Suspense fallback={null}><Props3D still={still} /></Suspense>
       </div>
     </section>
   );
